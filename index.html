@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Honolulu Ceramic Pro | Mobile Paint Polishing, Headlights &amp; Ceramic · Oʻahu, HI</title>
+    <meta
+      name="description"
+      content="Mobile Stage 1 & Stage 2 paint polishing, headlight polishing, and ceramic coating across Honolulu and Oʻahu, HI. Free quotes: (509) 512-6062."
+    />
+    <meta name="theme-color" content="#07080b" />
+    <link rel="icon" type="image/svg+xml" href="brand/favicon.svg?v=23" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://romanbozhko16-afk.github.io/prototype-1-honolulu-ceramic/" />
+    <meta property="og:title" content="Honolulu Ceramic Pro | Mobile Paint Polishing, Headlights &amp; Ceramic" />
+    <meta property="og:description" content="Interactive 3D estimator &amp; live Before/After preview — Stage 1 &amp; 2 paint polishing, headlight restoration, and ceramic coating in Honolulu." />
+    <meta property="og:image" content="https://romanbozhko16-afk.github.io/prototype-1-honolulu-ceramic/images/work-ceramic-hero.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Honolulu Ceramic Pro | Mobile Polishing, Headlights &amp; Ceramic" />
+    <meta name="twitter:description" content="Tap the 3D Lexus for live Before/After polishing, headlight restoration &amp; instant Oʻahu mobile pricing." />
+    <meta name="twitter:image" content="https://romanbozhko16-afk.github.io/prototype-1-honolulu-ceramic/images/work-ceramic-hero.jpg" />
+
+    <link rel="preload" href="models/lexus-rx.glb" as="fetch" crossorigin />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&family=Syne:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./js/vendor/three.module.min.js"
+        }
+      }
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "AutoRepair",
+        "name": "Honolulu Ceramic Pro",
+        "telephone": "+1-509-512-6062",
+        "email": "vladsch7@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Honolulu",
+          "addressRegion": "HI",
+          "postalCode": "96822",
+          "addressCountry": "US"
+        },
+        "areaServed": ["Honolulu, HI", "Waikīkī, HI", "Kāhala, HI", "Hawaiʻi Kai, HI", "Kailua, HI", "Kāneʻohe, HI", "Pearl City, HI", "Kapolei, HI"],
+        "sameAs": ["https://www.instagram.com/honoluluceramicpro/"]
+      }
+    </script>
+
+    <link rel="stylesheet" href="js/vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="css/styles.css?v=38" />
+  </head>
+  <body>
+    <!-- Desktop pointer glint -->
+    <div class="cursor-glint" id="cursorGlint" aria-hidden="true"></div>
+
+    <!-- ====================================================================
+         MINIMAL TOP BAR
+         ==================================================================== -->
+    <header class="topbar" id="topbar">
+      <div class="wrap topbar__inner">
+        <a href="#studio" class="brand-lockup" aria-label="Honolulu Ceramic Pro — Home">
+          <img class="brand-mark" src="brand/logo-mark-dark.svg?v=23" alt="" width="44" height="44" decoding="async" />
+          <div class="brand-name">
+            <span class="brand-name__top">Honolulu</span>
+            <span class="brand-name__sub">Ceramic Pro</span>
+          </div>
+        </a>
+
+        <nav class="topbar__nav" aria-label="Main navigation">
+          <a href="#truth">Before &amp; After</a>
+          <a href="#services">Services</a>
+          <a href="#oahu">Map</a>
+        </nav>
+
+        <div class="topbar__actions">
+          <a href="tel:+15095126062" class="topbar__phone">(509) 512-6062</a>
+          <div class="mag-box" data-mag>
+            <a href="#contact" class="pill-cta">Contact Us →</a>
+          </div>
+        </div>
+
+        <button type="button" class="mobile-burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="#truth">Before &amp; After</a>
+        <a href="#services">Services</a>
+        <a href="#oahu">Service Map</a>
+        <a href="#contact">Contact Us</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- ==================================================================
+           01 / INTERACTIVE 3D LEXUS GARAGE & LIVE PRICE ESTIMATOR
+           ================================================================== -->
+      <section id="studio" class="hero-studio">
+        <div class="studio-canvas-wrap" id="studioCanvasWrap">
+          <canvas id="showroomCanvas"></canvas>
+          <div class="studio-loader" id="studioLoader" aria-hidden="true">
+            <div class="studio-loader__ring"></div>
+            <span class="mono" style="font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--platinum)">Loading 3D Lexus</span>
+          </div>
+        </div>
+
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <div class="wrap hero-header">
+          <span class="hero-header__eyebrow">Honolulu &amp; Oʻahu · 100% Mobile Paint Polishing &amp; Ceramic</span>
+          <h1 class="hero-header__title">
+            Polishing
+            <span class="hero-header__accent">
+              <span class="hero-cycle-line" id="heroCycleLine">Done Right.</span>
+            </span>
+          </h1>
+          <div class="hero-header__actions">
+            <div class="mag-box" data-mag>
+              <a href="#contact" class="pill-cta">Get Free Quote →</a>
+            </div>
+            <div class="mag-box" data-mag>
+              <a href="tel:+15095126062" class="pill-cta pill-cta--ghost mono">(509) 512-6062</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="wrap hero-stage-spacer" aria-hidden="true"></div>
+
+        <div class="hero-hud">
+          <div class="hero-console" id="estimatorDock">
+            <!-- Row 1: Ultra-Slim Studio & Vehicle Size Controls -->
+            <div class="hud-bar">
+              <div class="hud-group">
+                <div class="seg-group" role="tablist" aria-label="Before and after comparison state">
+                  <button type="button" class="seg-btn" data-polish="before">Before</button>
+                  <button type="button" class="seg-btn is-active" data-polish="split">Compare</button>
+                  <button type="button" class="seg-btn" data-polish="after">After</button>
+                </div>
+
+                <div class="split-range-box" id="splitBox">
+                  <span>Before</span>
+                  <input type="range" id="split3dRange" class="studio-range" min="5" max="95" value="50" aria-label="Move Before and After comparison line across 3D vehicle" />
+                  <span>After</span>
+                </div>
+              </div>
+
+              <div class="hud-pills" aria-label="Camera angle">
+                <button type="button" class="hud-pill is-active" data-cam="hero">3/4</button>
+                <button type="button" class="hud-pill" data-cam="hood">Hood</button>
+                <div class="hud-split-pill" role="group" aria-label="Front headlights and rear taillights">
+                  <button type="button" class="hud-pill hud-split-pill__half" data-cam="headlights" title="Front Headlights">‹ Lights</button>
+                  <button type="button" class="hud-pill hud-split-pill__half" data-cam="taillights" title="Rear Taillights">Tail ›</button>
+                </div>
+                <button type="button" class="hud-pill" data-cam="profile">Side</button>
+                <button type="button" class="hud-pill" data-cam="rear">Rear</button>
+              </div>
+
+              <div class="hud-group hud-group--right">
+                <div class="seg-group seg-group--vehicles" role="group" aria-label="Vehicle type">
+                  <button type="button" class="seg-btn is-active" data-size="sedan">Sedan</button>
+                  <button type="button" class="seg-btn" data-size="suv">SUV</button>
+                  <button type="button" class="seg-btn" data-size="truck">Truck</button>
+                  <button type="button" class="seg-btn" data-size="moto">Moto</button>
+                  <button type="button" class="seg-btn" data-size="boat">Boat</button>
+                </div>
+
+                <div class="finish-dots" aria-label="Paint color">
+                  <button type="button" class="finish-dot is-active" data-finish="obsidian" style="background: #0d1016" title="Obsidian Black"></button>
+                  <button type="button" class="finish-dot" data-finish="pearl" style="background: #dde1e7" title="Glacier White"></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 2: Wide Single-Strip 4-Service Selector + Live Quote CTA -->
+            <div class="est-strip">
+              <div class="est-services" role="group" aria-label="Select polishing and ceramic services">
+                <button type="button" class="est-tile" data-est-svc="stage1">
+                  <div class="est-tile__row">
+                    <span class="est-tile__name">Stage 1 Polishing</span>
+                    <span class="est-tile__state" data-est-state="stage1">+</span>
+                  </div>
+                  <div class="est-tile__meta">
+                    <span class="est-tile__price" data-est-price="stage1">$320–$440</span>
+                    <span class="est-tile__sub">Light swirls &amp; gloss</span>
+                  </div>
+                </button>
+
+                <button type="button" class="est-tile" data-est-svc="stage2">
+                  <div class="est-tile__row">
+                    <span class="est-tile__name">Stage 2 Polishing</span>
+                    <span class="est-tile__state" data-est-state="stage2">+</span>
+                  </div>
+                  <div class="est-tile__meta">
+                    <span class="est-tile__price" data-est-price="stage2">$580–$760</span>
+                    <span class="est-tile__sub">Deep swirl removal</span>
+                  </div>
+                </button>
+
+                <button type="button" class="est-tile" data-est-svc="headlights">
+                  <div class="est-tile__row">
+                    <span class="est-tile__name">Headlight Polishing</span>
+                    <span class="est-tile__state" data-est-state="headlights">+</span>
+                  </div>
+                  <div class="est-tile__meta">
+                    <span class="est-tile__price" data-est-price="headlights">$120–$160</span>
+                    <span class="est-tile__sub">Clear foggy lenses</span>
+                  </div>
+                </button>
+
+                <button type="button" class="est-tile" data-est-svc="ceramic">
+                  <div class="est-tile__row">
+                    <span class="est-tile__name">Ceramic Coating</span>
+                    <span class="est-tile__state" data-est-state="ceramic">+</span>
+                  </div>
+                  <div class="est-tile__meta">
+                    <span class="est-tile__price" data-est-price="ceramic">$480–$680</span>
+                    <span class="est-tile__sub">UV &amp; salt shield</span>
+                  </div>
+                </button>
+              </div>
+
+              <div class="est-quote-box">
+                <div class="est-quote-box__nums">
+                  <span class="est-bar__price" id="estTotalPrice">Pick services</span>
+                  <span class="est-bar__hrs" id="estTotalHours">Instant quote</span>
+                </div>
+                <button type="button" class="pill-cta est-bar__cta" id="lockConfigBtn">Get Quote →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           02 / PHOTOREALISTIC BEFORE & AFTER HOOD COMPARISON
+           ================================================================== -->
+      <section id="truth" class="split-showcase">
+        <div class="wrap">
+          <div class="section-head-row fade-up">
+            <div>
+              <span class="kicker">The Difference</span>
+              <h2 class="section-title" style="margin-top: 0.65rem">
+                No fillers. <strong>True mirror depth.</strong>
+              </h2>
+            </div>
+            <p class="section-sub" style="color: var(--ink-light-soft)">
+              Drag the slider across the hood to see swirled paint next to a mirror-polished ceramic finish.
+            </p>
+          </div>
+
+          <div class="hood-compare fade-up" id="hoodCompare" role="slider" aria-label="Before and after paint correction slider" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50" tabindex="0">
+            <!-- After: Mirror Corrected Ceramic -->
+            <div class="hood-compare__layer">
+              <img src="images/hero-paint-detail.jpg" alt="Corrected mirror-black clearcoat sealed with ceramic" draggable="false" />
+            </div>
+            <!-- Before: 1:1 Photorealistic Swirled & Salt-Spotted Clearcoat -->
+            <div class="hood-compare__layer hood-compare__before" id="hoodBeforeLayer">
+              <img src="images/hero-paint-before.jpg" alt="Uncorrected clearcoat with fine wash swirls and saltwater spots" draggable="false" />
+            </div>
+
+            <div class="hood-compare__tape" id="hoodTape">
+              <div class="hood-compare__knob" aria-hidden="true">‹ ›</div>
+            </div>
+
+            <span class="hood-compare__tag hood-compare__tag--left">Before · Swirls &amp; Salt Spots</span>
+            <span class="hood-compare__tag hood-compare__tag--right">After · Leveled + Ceramic</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           03 / CALM GALLERY-MIST SERVICES (All 4 Core Services)
+           ================================================================== -->
+      <section id="services" class="services-mist">
+        <div class="wrap">
+          <div class="section-head-row fade-up">
+            <div>
+              <span class="kicker">Services</span>
+              <h2 class="section-title" style="margin-top: 0.65rem">
+                Four services, <strong>brought to your door.</strong>
+              </h2>
+            </div>
+            <div style="display: flex; align-items: center; gap: 1.5rem">
+              <p class="section-sub">Select a service below to inspect specs and turnaround.</p>
+              <div class="capsule-head-actions">
+                <button type="button" class="carousel-arrow" id="capPrev" aria-label="Scroll services left">←</button>
+                <button type="button" class="carousel-arrow" id="capNext" aria-label="Scroll services right">→</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- All 4 Capsules: 4-column on desktop, smooth horizontal snap carousel on tablet/mobile -->
+          <div class="capsule-track" id="capsuleGrid"></div>
+
+          <!-- Clean Minimal Active Service Strip -->
+          <div class="service-stage fade-up" id="serviceStage" data-sheen>
+            <div>
+              <span class="mono" id="svcStageIndex" style="font-size: 10px; letter-spacing: 0.18em; color: #5c6472">01 / GLOSS ENHANCEMENT</span>
+              <h3 id="svcStageTitle" style="font-size: clamp(1.45rem, 2.4vw, 1.95rem); font-weight: 400; margin-top: 0.4rem; letter-spacing: -0.025em; color: var(--ink-dark)">
+                First Stage Polishing
+              </h3>
+              <p id="svcStageDesc" style="margin-top: 0.7rem; font-size: 14.5px; font-weight: 300; color: var(--ink-dark-soft); line-height: 1.7; max-width: 34rem"></p>
+              <div style="margin-top: 1.35rem">
+                <div class="mag-box" data-mag>
+                  <button type="button" class="pill-cta pill-cta--dark" id="svcStageBookBtn">Book This Service →</button>
+                </div>
+              </div>
+            </div>
+            <div class="service-stage__specs" id="svcStageSpecs"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           04 / INTERACTIVE FULL-WIDTH OʻAHU SATELLITE MAP
+           ================================================================== -->
+      <section id="oahu" class="oahu-sec">
+        <div class="wrap">
+          <div class="section-head-row fade-up">
+            <div>
+              <span class="kicker">Oʻahu Service Area</span>
+              <h2 class="section-title" style="margin-top: 0.65rem">
+                Island-wide <strong>mobile coverage.</strong>
+              </h2>
+            </div>
+          </div>
+
+          <div class="oahu-grid">
+            <div class="oahu-map-card fade-up" data-sheen>
+              <div class="oahu-sat-wrap">
+                <div id="oahuSatMap" class="oahu-sat-map" role="region" aria-label="Interactive real satellite map of Oahu mobile service zones"></div>
+                <div class="oahu-sat-vignette" aria-hidden="true"></div>
+
+                <div class="oahu-sat-badge mono" id="oahuZoneBadge">Honolulu HQ · 96822</div>
+
+                <div class="oahu-sat-controls" aria-label="Satellite map view controls">
+                  <button type="button" class="sat-ctrl-btn is-active" id="satOverviewBtn" title="Full Oʻahu Island View">Island</button>
+                  <button type="button" class="sat-ctrl-btn" id="satRouteBtn" title="Fit Highway Route from Honolulu HQ">Route</button>
+                  <span class="sat-ctrl-sep" aria-hidden="true"></span>
+                  <button type="button" class="sat-ctrl-btn sat-ctrl-btn--icon" id="satZoomInBtn" aria-label="Zoom in" title="Zoom in">+</button>
+                  <button type="button" class="sat-ctrl-btn sat-ctrl-btn--icon" id="satZoomOutBtn" aria-label="Zoom out" title="Zoom out">−</button>
+                </div>
+              </div>
+
+              <div class="oahu-zone-pills" id="oahuZonePills" role="tablist" aria-label="Oahu service neighborhoods"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           07 / CONCIERGE BOOKING
+           ================================================================== -->
+      <section id="contact" class="contact-sec">
+        <div class="wrap contact-layout">
+          <div class="contact-head fade-up">
+            <span class="kicker">Direct Concierge</span>
+            <h2 class="section-title">
+              Book your <strong>mobile visit.</strong>
+            </h2>
+          </div>
+
+          <div class="concierge-card fade-up" data-sheen>
+            <form
+              class="c-form"
+              id="bookingForm"
+              name="honolulu-ceramic-booking"
+              action="https://formsubmit.co/vladsch7@gmail.com"
+              method="POST"
+              enctype="multipart/form-data"
+              data-netlify="true"
+              netlify-honeypot="bot-field"
+            >
+              <input type="hidden" name="form-name" value="honolulu-ceramic-booking" />
+              <input type="hidden" name="_subject" id="fsSubject" value="Mobile Polishing Quote Request" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_next" id="fsNext" value="" />
+              <p style="display: none"><label>Ignore: <input name="bot-field" /><input name="_honey" /></label></p>
+
+              <div class="booking-quote-banner" id="bookingQuoteBanner" hidden>
+                <span class="booking-quote-banner__dot" aria-hidden="true"></span>
+                <span id="bookingQuoteText"></span>
+              </div>
+
+              <div class="c-row2">
+                <div class="c-field">
+                  <label for="bName">Name *</label>
+                  <input class="c-input" id="bName" name="name" type="text" required placeholder="Your name" />
+                </div>
+                <div class="c-field">
+                  <label for="bPhone">Phone *</label>
+                  <input class="c-input" id="bPhone" name="phone" type="tel" required placeholder="(808) 555-0199" />
+                </div>
+              </div>
+
+              <div class="c-row2">
+                <div class="c-field">
+                  <label for="bVehicle">Vehicle *</label>
+                  <input class="c-input" id="bVehicle" name="vehicle" type="text" required placeholder="Lexus RX, Ducati, or 24ft Boat" />
+                </div>
+                <div class="c-field">
+                  <label for="bArea">Neighborhood</label>
+                  <input class="c-input" id="bArea" name="area" type="text" placeholder="Honolulu, Kāhala, Kailua..." />
+                </div>
+              </div>
+
+              <div class="c-field">
+                <label for="bService">Service</label>
+                <select class="c-input" id="bService" name="service">
+                  <option value="Stage 1 Polishing">Stage 1 Polishing</option>
+                  <option value="Stage 2 Polishing">Stage 2 Polishing</option>
+                  <option value="Headlight Polishing">Headlight Polishing</option>
+                  <option value="Ceramic Coating">Ceramic Coating</option>
+                  <option value="Custom 3D Package Build">Custom 3D Package Build</option>
+                </select>
+              </div>
+
+              <div class="c-field">
+                <label for="bNotes">Notes</label>
+                <textarea class="c-input" id="bNotes" name="notes" placeholder="Paint condition, preferred day, or questions..."></textarea>
+              </div>
+
+              <!-- Optional vehicle photo upload -->
+              <div class="c-field">
+                <div class="photo-label-row">
+                  <label for="bPhotoPicker">Car Photos (Optional)</label>
+                  <span class="photo-count mono" id="photoCount">0 / 4 photos</span>
+                </div>
+                <div class="photo-drop" id="photoDrop" role="button" tabindex="0" aria-label="Upload up to 4 photos of your vehicle">
+                  <input class="photo-input-hidden" id="bPhotoPicker" type="file" accept="image/*" multiple />
+                  <input class="photo-input-hidden" id="bPhotoSlot1" name="photo_1" type="file" accept="image/*" />
+                  <input class="photo-input-hidden" id="bPhotoSlot2" name="photo_2" type="file" accept="image/*" />
+                  <input class="photo-input-hidden" id="bPhotoSlot3" name="photo_3" type="file" accept="image/*" />
+                  <input class="photo-input-hidden" id="bPhotoSlot4" name="photo_4" type="file" accept="image/*" />
+                  <svg class="photo-drop__ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                    <circle cx="12" cy="13" r="4" />
+                  </svg>
+                  <div class="photo-drop__copy">
+                    <span class="photo-drop__title">Add photos of paint or headlights</span>
+                    <span class="photo-drop__sub">Tap or drag up to 4 photos · Sent with your email quote</span>
+                  </div>
+                </div>
+                <div class="photo-grid" id="photoPreviewGrid" hidden></div>
+                <div class="photo-hint" id="photoHint" role="alert"></div>
+              </div>
+
+              <div class="form-msg" id="bookingStatus" role="status" aria-live="polite"></div>
+
+              <div class="mag-box mag-box--full" data-mag>
+                <button type="submit" class="pill-cta" id="bookingSubmitBtn" style="width: 100%; padding-block: 0.95rem">
+                  Request Free Mobile Quote →
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer__row">
+        <div class="brand-lockup">
+          <img src="brand/logo-mark-dark.svg?v=23" alt="Honolulu Ceramic Pro" width="42" height="42" />
+          <div class="brand-name">
+            <span class="brand-name__top" style="color: var(--ink-light); font-size: 14px">Honolulu Ceramic Pro</span>
+            <span class="brand-name__sub" style="font-size: 9.5px">Mobile Polishing &amp; Ceramic · Oʻahu</span>
+          </div>
+        </div>
+        <div class="footer__contacts mono">
+          <a href="tel:+15095126062">(509) 512-6062</a>
+          <a href="mailto:vladsch7@gmail.com">vladsch7@gmail.com</a>
+          <a
+            href="https://www.instagram.com/honoluluceramicpro/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer__ig"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <defs>
+                <radialGradient id="igGradFooter" cx="30%" cy="107%" r="150%">
+                  <stop offset="0%" stop-color="#fdf497" />
+                  <stop offset="10%" stop-color="#fdf497" />
+                  <stop offset="45%" stop-color="#fd5949" />
+                  <stop offset="68%" stop-color="#d6249f" />
+                  <stop offset="92%" stop-color="#285aeb" />
+                </radialGradient>
+              </defs>
+              <rect width="24" height="24" rx="6" fill="url(#igGradFooter)" />
+              <rect x="4.5" y="4.5" width="15" height="15" rx="4.2" stroke="#ffffff" stroke-width="1.9" />
+              <circle cx="12" cy="12" r="3.6" stroke="#ffffff" stroke-width="1.9" />
+              <circle cx="16.4" cy="7.6" r="1.05" fill="#ffffff" />
+            </svg>
+            @honoluluceramicpro
+          </a>
+          <span class="footer__hours">Honolulu, HI 96822 · Mon–Sat 8 AM – 6 PM</span>
+        </div>
+        <div class="mono" style="font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.65">
+          © <span id="yearSpan">2026</span> Honolulu Ceramic Pro
+        </div>
+      </div>
+    </footer>
+
+    <div class="mobile-bar">
+      <a href="tel:+15095126062">Call (509) 512-6062</a>
+      <button type="button" id="mobileQuoteBtn">Free Mobile Quote</button>
+    </div>
+
+    <script src="js/vendor/leaflet/leaflet.js"></script>
+    <script type="module" src="js/app.js?v=42"></script>
+  </body>
+</html>
