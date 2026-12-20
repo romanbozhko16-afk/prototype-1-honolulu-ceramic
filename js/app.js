@@ -2,7 +2,7 @@
 // Honolulu Ceramic Pro - application controller
 // ==========================================================================
 
-import { BRAND, SERVICES, OAHU_ZONES } from "./data.js?v=36";
+import { BRAND, SERVICES, OAHU_ZONES } from "./data.js?v=37";
 import { initShowroom3D } from "./showroom3d.js?v=34";
 
 const $ = (s, r = document) => r.querySelector(s);

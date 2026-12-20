@@ -24,7 +24,7 @@ export const SERVICES = [
     hrsLow: 3,
     hrsHigh: 4,
     scalesBySize: true,
-    image: "images/svc-stage1-shine.jpg?v=3",
+    image: "images/svc-stage1-shine.jpg?v=4",
     description:
       "One machine polish pass that wipes away light wash swirls, water haze, and dullness. Brings back fresh, deep shine fast — best if your paint is already in decent shape.",
     specs: [
@@ -47,7 +47,7 @@ export const SERVICES = [
     hrsLow: 5,
     hrsHigh: 7,
     scalesBySize: true,
-    image: "images/work-car-polishing.jpg",
+    image: "images/work-car-polishing.jpg?v=2",
     description:
       "A step above Stage 1. We do two full machine passes: first a deeper cut to erase heavier scratches, sun fade, and heavy swirls, then a fine mirror polish for glass-like depth.",
     specs: [
