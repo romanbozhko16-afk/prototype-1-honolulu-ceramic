@@ -26,12 +26,12 @@ export const SERVICES = [
     scalesBySize: true,
     image: "images/svc-stage1-shine.jpg?v=4",
     description:
-      "One machine polish pass that wipes away light wash swirls, water haze, and dullness. Brings back fresh, deep shine fast — best if your paint is already in decent shape.",
+      "A single machine polish pass that clears light wash swirls, water haze, and dullness. It brings back a deep, fresh shine fast, and works great if your paint is already in decent shape.",
     specs: [
-      { k: "What It Fixes", v: "Light swirls, haze & dull shine" },
-      { k: "How Much Clears", v: "~70% of light marks removed" },
+      { k: "What It Fixes", v: "Light swirls, haze & dull paint" },
+      { k: "How Much Clears", v: "Around 70% of light marks gone" },
       { k: "Best For", v: "Newer cars, motorcycles & boats" },
-      { k: "Time", v: "3–4 hrs · Mobile at your place" }
+      { k: "Time", v: "3-4 hrs · Mobile at your place" }
     ]
   },
   {
@@ -49,12 +49,12 @@ export const SERVICES = [
     scalesBySize: true,
     image: "images/work-car-polishing.jpg?v=2",
     description:
-      "A step above Stage 1. We do two full machine passes: first a deeper cut to erase heavier scratches, sun fade, and heavy swirls, then a fine mirror polish for glass-like depth.",
+      "A big step up from Stage 1. I do two full machine passes: first a deeper cut to take out heavier scratches, sun fade, and stubborn swirls, then a fine finishing pass for a clean mirror gloss.",
     specs: [
-      { k: "Why Better Than Stage 1", v: "2 passes instead of 1 — removes deeper marks" },
+      { k: "Why Better Than Stage 1", v: "2 passes instead of 1, clears deeper marks" },
       { k: "How Much Clears", v: "90%+ of swirls & scratches gone" },
       { k: "Best For", v: "Black/dark paint, older cars & heavy swirls" },
-      { k: "Time", v: "5–7 hrs · Mobile at your place" }
+      { k: "Time", v: "5-7 hrs · Mobile at your place" }
     ]
   },
   {
@@ -72,12 +72,12 @@ export const SERVICES = [
     scalesBySize: false,
     image: "images/svc-headlight-split.jpg",
     description:
-      "Turns cloudy, yellowed, or sun-faded headlights crystal clear again, then seals them with a UV ceramic coat so they stay clear and make night driving much brighter.",
+      "I restore cloudy, yellowed, or sun-faded headlights back to crystal clear, then seal them with a UV ceramic coat so they stay clear and light up the road better at night.",
     specs: [
       { k: "What It Fixes", v: "Foggy, yellow & hazy headlight lenses" },
       { k: "Stays Clear", v: "UV clear seal blocks Hawaiʻi sun" },
-      { k: "Result", v: "Sharper look & brighter night beam" },
-      { k: "Time", v: "~1 hr · Mobile at your place" }
+      { k: "Result", v: "Cleaner look & brighter night beam" },
+      { k: "Time", v: "About 1 hr · Mobile at your place" }
     ]
   },
   {
@@ -95,10 +95,10 @@ export const SERVICES = [
     scalesBySize: true,
     image: "images/svc-boat-ceramic.jpg",
     description:
-      "An invisible glass-hard shield that locks in your shine for years. Rain, dirt, ocean salt air, and harsh Honolulu sun slide right off so washing takes half the effort.",
+      "A clear, durable layer that locks in your shine for years. Rain, road grime, salty ocean air, and strong Honolulu sun wash right off, making regular washes way easier.",
     specs: [
-      { k: "What It Does", v: "Locks in gloss & makes water bead right off" },
-      { k: "Oʻahu Defense", v: "Blocks UV sun fade & salty ocean air" },
+      { k: "What It Does", v: "Locks in gloss & makes water bead off" },
+      { k: "Oʻahu Protection", v: "Fights UV sun fade & salty ocean air" },
       { k: "Works On", v: "Cars, motorcycles & boat hulls" },
       { k: "Best Combo", v: "Add after Stage 1 or Stage 2 Polishing" }
     ]
@@ -116,9 +116,9 @@ export const OAHU_ZONES = [
     zoom: 15,
     pinAnchor: "top",
     eta: "BASE HQ",
-    via: "CENTRAL DISPATCH · 96822",
+    via: "HONOLULU BASE · 96822",
     route: [],
-    desc: "Central dispatch (96822) — driveways, carports & approved garages."
+    desc: "Based in Honolulu (96822), coming straight to driveways, carports, and approved garages."
   },
   {
     id: "waikiki",

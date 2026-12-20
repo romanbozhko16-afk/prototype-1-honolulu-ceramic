@@ -2,8 +2,8 @@
 // Honolulu Ceramic Pro - application controller
 // ==========================================================================
 
-import { BRAND, SERVICES, OAHU_ZONES } from "./data.js?v=37";
-import { initShowroom3D } from "./showroom3d.js?v=34";
+import { BRAND, SERVICES, OAHU_ZONES } from "./data.js?v=38";
+import { initShowroom3D } from "./showroom3d.js?v=35";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -274,7 +274,7 @@ function setupServices() {
     const bannerTxt = $("#bookingQuoteText");
     if (banner && bannerTxt) {
       const r = getServiceRange(activeSvc, cfg.size);
-      bannerTxt.textContent = `Selected: ${activeSvc.title} · Est. $${r.low}–$${r.high}`;
+      bannerTxt.textContent = `Selected: ${activeSvc.title} · Est. $${r.low}-$${r.high}`;
       banner.hidden = false;
     }
     $("#contact")?.scrollIntoView({ behavior: "smooth" });
@@ -358,11 +358,11 @@ function computeConfig() {
       ? "Instant quote"
       : hrsLow === hrsHigh
         ? `~${hrsLow} hr${hrsLow > 1 ? "s" : ""}`
-        : `${hrsLow}–${hrsHigh} hrs`;
+        : `${hrsLow}-${hrsHigh} hrs`;
   const labels = activeServices.map((s) => s.shortTitle);
   const summary =
     activeServices.length > 0
-      ? `3D Build (${sf.label}): ${labels.join(" + ")} | Est. $${low.toLocaleString()}–$${high.toLocaleString()} (${hrsText})`
+      ? `3D Build (${sf.label}): ${labels.join(" + ")} | Est. $${low.toLocaleString()}-$${high.toLocaleString()} (${hrsText})`
       : "";
   return { sf, low, high, hrsText, activeServices, labels, summary };
 }
@@ -377,7 +377,7 @@ function syncConfiguratorUI(focusZone = undefined) {
     const priceEl = $(`[data-est-price="${svc.id}"]`);
     const stateEl = $(`[data-est-state="${svc.id}"]`);
     const r = getServiceRange(svc, cfg.size);
-    if (priceEl) priceEl.textContent = `$${r.low}–$${r.high}`;
+    if (priceEl) priceEl.textContent = `$${r.low}-$${r.high}`;
     if (stateEl) stateEl.textContent = isAct ? "✓" : "+";
     if (tile) tile.classList.toggle("is-active", isAct);
   });
@@ -387,7 +387,7 @@ function syncConfiguratorUI(focusZone = undefined) {
   const hrsEl = $("#estTotalHours");
   const ctaEl = $("#lockConfigBtn");
   const hasAny = res.activeServices.length > 0;
-  const newTotalText = hasAny ? `$${res.low.toLocaleString()} – $${res.high.toLocaleString()}` : "Pick services";
+  const newTotalText = hasAny ? `$${res.low.toLocaleString()} - $${res.high.toLocaleString()}` : "Pick services";
 
   const totalChanged = newTotalText !== lastTotalText;
   if (totalEl) {
@@ -513,7 +513,7 @@ function setupConfigurator() {
       }
       if (notes) notes.value = res.summary;
       if (banner && bannerTxt) {
-        bannerTxt.textContent = `Selected (${res.sf.label}): ${res.labels.join(" + ")} · Est. $${res.low.toLocaleString()}–$${res.high.toLocaleString()} (${res.hrsText})`;
+        bannerTxt.textContent = `Selected (${res.sf.label}): ${res.labels.join(" + ")} · Est. $${res.low.toLocaleString()}-$${res.high.toLocaleString()} (${res.hrsText})`;
         banner.hidden = false;
       }
     }
@@ -846,7 +846,7 @@ function setupSilkyMotionAndConcierge() {
   const urlParams = new URLSearchParams(window.location.search);
   if (urlParams.get("sent") === "1" && statusEl) {
     statusEl.classList.add("is-visible");
-    statusEl.innerHTML = `<strong>Request sent!</strong> We received your details &amp; photos and will reply shortly — or call/text <a href="${BRAND.phoneHref}" style="color:var(--slate-soft);text-decoration:underline">${BRAND.phoneDisplay}</a>.`;
+    statusEl.innerHTML = `<strong>Request sent!</strong> I got your details and photos and will get back to you soon. Need a faster reply? Call or text <a href="${BRAND.phoneHref}" style="color:var(--slate-soft);text-decoration:underline">${BRAND.phoneDisplay}</a>.`;
     urlParams.delete("sent");
     const cleanSearch = urlParams.toString();
     const cleanUrl = `${window.location.pathname}${cleanSearch ? `?${cleanSearch}` : ""}${window.location.hash}`;
@@ -972,7 +972,7 @@ function setupSilkyMotionAndConcierge() {
       const processed = await compressPhotoFile(raw);
       const currentTotal = attachedPhotos.reduce((acc, it) => acc + it.file.size, 0);
       if (currentTotal + processed.size > MAX_TOTAL_BYTES) {
-        if (photoHintEl) photoHintEl.textContent = "Photos exceed the 9 MB email limit — try removing one photo.";
+        if (photoHintEl) photoHintEl.textContent = "Photos go over the 9 MB email limit. Try removing one photo.";
         break;
       }
       attachedPhotos.push({
@@ -1063,7 +1063,7 @@ function setupSilkyMotionAndConcierge() {
     }
     const mailto = `mailto:${BRAND.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(textEntries.join("\n"))}`;
     const photoNote = attachedPhotos.length
-      ? ` (${attachedPhotos.length} photo${attachedPhotos.length > 1 ? "s" : ""} ready — attached automatically on the live site)`
+      ? ` (${attachedPhotos.length} photo${attachedPhotos.length > 1 ? "s" : ""} ready, attached automatically on the live site)`
       : "";
     statusEl.innerHTML = `Quote ready${photoNote}! <a href="${mailto}" style="color:var(--slate-soft);text-decoration:underline;font-weight:500">Send via Email (${BRAND.email})</a> or call/text <a href="${BRAND.phoneHref}" style="color:var(--slate-soft);text-decoration:underline">${BRAND.phoneDisplay}</a>.`;
   });

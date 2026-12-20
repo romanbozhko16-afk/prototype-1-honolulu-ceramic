@@ -14,7 +14,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://romanbozhko16-afk.github.io/prototype-1-honolulu-ceramic/" />
     <meta property="og:title" content="Honolulu Ceramic Pro | Mobile Paint Polishing, Headlights &amp; Ceramic" />
-    <meta property="og:description" content="Interactive 3D estimator &amp; live Before/After preview — Stage 1 &amp; 2 paint polishing, headlight restoration, and ceramic coating in Honolulu." />
+    <meta property="og:description" content="Interactive 3D estimator and live Before/After preview for Stage 1 &amp; 2 paint polishing, headlight polishing, and ceramic coating in Honolulu." />
     <meta property="og:image" content="https://romanbozhko16-afk.github.io/prototype-1-honolulu-ceramic/images/work-ceramic-hero.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Honolulu Ceramic Pro | Mobile Polishing, Headlights &amp; Ceramic" />
@@ -58,7 +58,7 @@
     </script>
 
     <link rel="stylesheet" href="js/vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="css/styles.css?v=40" />
+    <link rel="stylesheet" href="css/styles.css?v=41" />
   </head>
   <body>
     <!-- Desktop pointer glint -->
@@ -69,7 +69,7 @@
          ==================================================================== -->
     <header class="topbar" id="topbar">
       <div class="wrap topbar__inner">
-        <a href="#studio" class="brand-lockup" aria-label="Honolulu Ceramic Pro — Home">
+        <a href="#studio" class="brand-lockup" aria-label="Honolulu Ceramic Pro Home">
           <img class="brand-mark" src="brand/logo-mark-dark.svg?v=23" alt="" width="44" height="44" decoding="async" />
           <div class="brand-name">
             <span class="brand-name__top">Honolulu</span>
@@ -79,7 +79,7 @@
 
         <nav class="topbar__nav" aria-label="Main navigation">
           <a href="#truth">Before &amp; After</a>
-          <a href="#services">About &amp; Services</a>
+          <a href="#services">About Us &amp; Services</a>
           <a href="#oahu">Map</a>
         </nav>
 
@@ -95,7 +95,7 @@
 
       <div class="mobile-menu" id="mobileMenu">
         <a href="#truth">Before &amp; After</a>
-        <a href="#services">About &amp; Services</a>
+        <a href="#services">About Us &amp; Services</a>
         <a href="#oahu">Service Map</a>
         <a href="#contact">Contact Us</a>
       </div>
@@ -190,7 +190,7 @@
                     <span class="est-tile__state" data-est-state="stage1">+</span>
                   </div>
                   <div class="est-tile__meta">
-                    <span class="est-tile__price" data-est-price="stage1">$320–$440</span>
+                    <span class="est-tile__price" data-est-price="stage1">$320-$440</span>
                     <span class="est-tile__sub">Light swirls &amp; gloss</span>
                   </div>
                 </button>
@@ -201,7 +201,7 @@
                     <span class="est-tile__state" data-est-state="stage2">+</span>
                   </div>
                   <div class="est-tile__meta">
-                    <span class="est-tile__price" data-est-price="stage2">$580–$760</span>
+                    <span class="est-tile__price" data-est-price="stage2">$580-$760</span>
                     <span class="est-tile__sub">Deep swirl removal</span>
                   </div>
                 </button>
@@ -212,7 +212,7 @@
                     <span class="est-tile__state" data-est-state="headlights">+</span>
                   </div>
                   <div class="est-tile__meta">
-                    <span class="est-tile__price" data-est-price="headlights">$120–$160</span>
+                    <span class="est-tile__price" data-est-price="headlights">$120-$160</span>
                     <span class="est-tile__sub">Clear foggy lenses</span>
                   </div>
                 </button>
@@ -223,7 +223,7 @@
                     <span class="est-tile__state" data-est-state="ceramic">+</span>
                   </div>
                   <div class="est-tile__meta">
-                    <span class="est-tile__price" data-est-price="ceramic">$480–$680</span>
+                    <span class="est-tile__price" data-est-price="ceramic">$480-$680</span>
                     <span class="est-tile__sub">UV &amp; salt shield</span>
                   </div>
                 </button>
@@ -254,18 +254,18 @@
               </h2>
             </div>
             <p class="section-sub" style="color: var(--ink-light-soft)">
-              Drag the slider across the hood to see swirled paint next to a mirror-polished ceramic finish.
+              Slide left or right across the hood to see wash swirls next to properly polished, ceramic-coated paint.
             </p>
           </div>
 
           <div class="hood-compare fade-up" id="hoodCompare" role="slider" aria-label="Before and after paint correction slider" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50" tabindex="0">
             <!-- After: Mirror Corrected Ceramic -->
             <div class="hood-compare__layer">
-              <img src="images/hero-paint-detail.jpg" alt="Corrected mirror-black clearcoat sealed with ceramic" draggable="false" />
+              <img src="images/hero-paint-detail.jpg" alt="Polished black paint sealed with ceramic coating" draggable="false" />
             </div>
-            <!-- Before: 1:1 Photorealistic Swirled & Salt-Spotted Clearcoat -->
+            <!-- Before: Swirled & Salt-Spotted Clearcoat -->
             <div class="hood-compare__layer hood-compare__before" id="hoodBeforeLayer">
-              <img src="images/hero-paint-before.jpg" alt="Uncorrected clearcoat with fine wash swirls and saltwater spots" draggable="false" />
+              <img src="images/hero-paint-before.jpg" alt="Unpolished paint with wash swirls and saltwater spots" draggable="false" />
             </div>
 
             <div class="hood-compare__tape" id="hoodTape">
@@ -273,7 +273,7 @@
             </div>
 
             <span class="hood-compare__tag hood-compare__tag--left">Before · Swirls &amp; Salt Spots</span>
-            <span class="hood-compare__tag hood-compare__tag--right">After · Leveled + Ceramic</span>
+            <span class="hood-compare__tag hood-compare__tag--right">After · Polished + Ceramic</span>
           </div>
         </div>
       </section>
@@ -287,12 +287,12 @@
             <div>
               <span class="kicker">About Us &amp; Services</span>
               <h2 class="section-title" style="margin-top: 0.55rem">
-                Local Honolulu crew, <strong>built on real care.</strong>
+                One local owner, <strong>personal care every visit.</strong>
               </h2>
             </div>
             <div class="services-about-wrap">
               <p class="about-blurb">
-                We&rsquo;re a small, local mobile business right here in Honolulu &mdash; not a rushed corporate chain. We bring our own gear straight to your driveway or marina and give every car, bike, and boat our full attention.
+                I run this as a one-man local mobile business right here in Honolulu, not a rushed chain or big crew. I show up at your driveway or marina myself, bring all my own gear, and take the time to get every car, bike, and boat looking right.
               </p>
               <div class="capsule-head-actions">
                 <button type="button" class="carousel-arrow" id="capPrev" aria-label="Scroll services left">←</button>
@@ -507,7 +507,7 @@
             </svg>
             @honoluluceramicpro
           </a>
-          <span class="footer__hours">Honolulu, HI 96822 · Mon–Sat 8 AM – 6 PM</span>
+          <span class="footer__hours">Honolulu, HI 96822 · Mon-Sat 8 AM - 6 PM</span>
         </div>
         <div class="mono" style="font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.65">
           © <span id="yearSpan">2026</span> Honolulu Ceramic Pro
@@ -521,6 +521,6 @@
     </div>
 
     <script src="js/vendor/leaflet/leaflet.js"></script>
-    <script type="module" src="js/app.js?v=43"></script>
+    <script type="module" src="js/app.js?v=44"></script>
   </body>
 </html>

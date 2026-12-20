@@ -1,5 +1,5 @@
 // ==========================================================================
-// HONOLULU CERAMIC PRO — 3D Detailing Garage (Three.js)
+// HONOLULU CERAMIC PRO - 3D Detailing Garage (Three.js)
 // Full 360° Matte-Charcoal Architectural Detailing Bay + Suspended Hexagrid
 // 5600K LED Ceiling + Seamless Poured Black/White Liquid-Marble Metallic
 // Epoxy Floor with Real-Time MSAA Reflections (Reflector) + Live 50/50
@@ -38,7 +38,7 @@ const FINISHES = {
 };
 
 // Carefully framed inside r <= 7.03m so ALL 4 garage walls (±8.4m) & cabinetry (inner face ±7.75m+)
-// stay strictly BEHIND the camera at every single 360° orbit angle — no wall or cabinet clipping
+// stay strictly BEHIND the camera at every single 360° orbit angle - no wall or cabinet clipping
 const CAM_PRESETS = {
   hero: { pos: [4.55, 1.52, 5.6], target: [0, 1.0, 0] },
   hood: { pos: [0.5, 2.15, 4.5], target: [0, 0.92, 0.55] },
@@ -205,7 +205,7 @@ function createLiquidMarbleEpoxyTextures(maxAniso = 8, isMobile = false) {
     return sum;
   };
 
-  // True neutral luxury metallic epoxy palette (NO blue cast — jet charcoal, ash pewter, silver silk & crisp alabaster white!)
+  // True neutral luxury metallic epoxy palette (NO blue cast - jet charcoal, ash pewter, silver silk & crisp alabaster white!)
   const stops = [
     [0.0, 14, 15, 17, 134],    // Deep obsidian resin (lower alpha = deep mirror catching hex lights!)
     [0.20, 26, 28, 31, 144],   // Rich charcoal resin current
@@ -567,7 +567,7 @@ function createNeonSignTextures(maxAniso = 8) {
       .catch(() => {});
   }
 
-  // Separate soft wall-spill glow texture (100% feathered elliptical falloff — subtle & atmospheric)
+  // Separate soft wall-spill glow texture (100% feathered elliptical falloff - subtle & atmospheric)
   const gw = 512;
   const gh = 512;
   const gc = document.createElement("canvas");
@@ -641,7 +641,7 @@ function createHexCeilingTexture(hexLayout, roomSize, maxAniso = 8) {
     ctx.fill();
   });
 
-  // 2. Smooth photographic upward LED bounce glow directly tracing every hex rib (true Gaussian blur — zero banding!)
+  // 2. Smooth photographic upward LED bounce glow directly tracing every hex rib (true Gaussian blur - zero banding!)
   ctx.save();
   ctx.filter = "blur(18px)";
   ctx.strokeStyle = "rgba(215, 220, 226, 0.42)";
@@ -731,7 +731,7 @@ function createContactShadowTexture() {
 }
 
 // ==========================================================================
-// HEXAGRID LED GEOMETRY GENERATOR (DEDUPLICATED & MERGED — 2 DRAW CALLS TOTAL!)
+// HEXAGRID LED GEOMETRY GENERATOR (DEDUPLICATED & MERGED - 2 DRAW CALLS TOTAL!)
 // ==========================================================================
 
 /** Generates deduplicated honeycomb edge segments + cell centers for a bold unified detailing Hexagrid */
@@ -1464,7 +1464,7 @@ function extractRearSilhouetteLoop(mesh, filterFn) {
   const uniq = Array.from(cellMap.values());
   if (uniq.length < 6) return null;
 
-  // Monotone-chain 2D convex hull in (x, y) — guaranteed crisp outer outline with zero inward trunk-seam dips
+  // Monotone-chain 2D convex hull in (x, y) - guaranteed crisp outer outline with zero inward trunk-seam dips
   uniq.sort((a, b) => (a.x !== b.x ? a.x - b.x : a.y - b.y));
   const cross = (o, a, b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
   const lower = [];
@@ -1625,7 +1625,7 @@ function buildContourLoopMeshes(rawPts, { radius = 0.0065, segments = 140, offse
 
 // ==========================================================================
 // BUILD FULL 360° LUXURY HEX-LED & MARBLED EPOXY DETAILING GARAGE
-// Zero posters, zero brand flags, zero logo plaques — pure architectural craft
+// Zero posters, zero brand flags, zero logo plaques - pure architectural craft
 // ==========================================================================
 function buildLuxuryDetailingGarage(scene, hexLayout, maxAniso = 8, isMobile = false) {
   const garage = new THREE.Group();
@@ -1820,7 +1820,7 @@ function buildLuxuryDetailingGarage(scene, hexLayout, maxAniso = 8, isMobile = f
   });
 
   // ------------------------------------------------------------------------
-  // 4. BACK WALL (-Z = -8.4m) — PRO CABINETRY, TOOL CHEST & BUTCHER-BLOCK WORKBENCH
+  // 4. BACK WALL (-Z = -8.4m) - PRO CABINETRY, TOOL CHEST & BUTCHER-BLOCK WORKBENCH
   //    no posters, no car-outline art, no logos
   // ------------------------------------------------------------------------
   const backStation = new THREE.Group();
@@ -1966,7 +1966,7 @@ function buildLuxuryDetailingGarage(scene, hexLayout, maxAniso = 8, isMobile = f
   garage.add(backStation);
 
   // ------------------------------------------------------------------------
-  // 5. RIGHT WALL (+X = +8.4m) — REFINED 3-LINE PINK-PURPLE "Jesus / is / King" NEON
+  // 5. RIGHT WALL (+X = +8.4m) - REFINED 3-LINE PINK-PURPLE "Jesus / is / King" NEON
   // ------------------------------------------------------------------------
   const { signTex, glowTex } = createNeonSignTextures(maxAniso);
 
@@ -2010,7 +2010,7 @@ function buildLuxuryDetailingGarage(scene, hexLayout, maxAniso = 8, isMobile = f
   garage.add(neonGroup);
 
   // ------------------------------------------------------------------------
-  // 6. LEFT WALL (-X = -8.4m) — MATTE-BLACK SLATWALL, SIDE WOOD COUNTER & FRENCH GLASS DOOR
+  // 6. LEFT WALL (-X = -8.4m) - MATTE-BLACK SLATWALL, SIDE WOOD COUNTER & FRENCH GLASS DOOR
   //    Detailing bay wall geometry
   // ------------------------------------------------------------------------
   // Matte-black horizontal architectural slatwall feature panel along left wall
@@ -2092,7 +2092,7 @@ function buildLuxuryDetailingGarage(scene, hexLayout, maxAniso = 8, isMobile = f
   garage.add(entryDoor);
 
   // ------------------------------------------------------------------------
-  // 7. FRONT WALL (+Z = +8.4m) — MODERN BLACK ALUMINUM & FROSTED GLASS SECTIONAL GARAGE DOOR
+  // 7. FRONT WALL (+Z = +8.4m) - MODERN BLACK ALUMINUM & FROSTED GLASS SECTIONAL GARAGE DOOR
   //    Clean 360° completion behind the default camera
   // ------------------------------------------------------------------------
   const gDoor = new THREE.Group();

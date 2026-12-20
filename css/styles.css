@@ -1,6 +1,5 @@
 /* ==========================================================================
-   HONOLULU CERAMIC PRO — Quiet Luxury Mobile Polishing Design System
-   Soft Tonal Contrast · Generous Whitespace · Tactile Light-Sheen Motion
+   Honolulu Ceramic Pro - styles
    ========================================================================== */
 
 :root {
@@ -12,7 +11,7 @@
   --border-dark: rgba(255, 255, 255, 0.075);
   --border-light: rgba(18, 21, 28, 0.085);
 
-  /* Softer, refined tonal inks — never harsh pure #FFF or #000 below hero */
+  /* Softer tonal inks below hero */
   --ink-light: #dadde3;
   --ink-light-soft: #949aa7;
   --ink-light-muted: #616774;
@@ -21,10 +20,7 @@
   --ink-dark-soft: #636976;
   --ink-dark-muted: #8b919e;
 
-  /* Restrained Quiet-Luxury Oʻahu Palette:
-     - Brushed Liquid Titanium Metallic: Hero accent typography, primary booking buttons & active controls
-     - Brushed Platinum & Frosted Ivory: 3D studio hardware HUD & 50/50 divider
-     - Calm Pacific Ocean-Slate (matches company logo crystal): Interactive car blueprint & Oʻahu map */
+  /* Color tokens */
   --metal-fill: linear-gradient(168deg, #3c4654 0%, #242b35 48%, #181d25 100%);
   --metal-fill-hover: linear-gradient(168deg, #4d596b 0%, #2f3846 48%, #212833 100%);
   --metal-rim: rgba(196, 212, 228, 0.28);
@@ -129,7 +125,7 @@ img {
   opacity: 0.94;
 }
 
-/* Calm, refined architectural headings below hero — light/regular weight, never shouty */
+/* Section headings below hero */
 .section-title {
   font-family: var(--font-sans);
   font-size: clamp(1.95rem, 3.6vw, 3.1rem);
