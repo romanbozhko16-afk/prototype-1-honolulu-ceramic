@@ -2266,8 +2266,59 @@ textarea.c-input {
   transform: none;
 }
 
+/* Continuous crimson perimeter trace around booking submit CTA */
+.submit-trace-wrap {
+  position: relative;
+  width: 100%;
+  padding: 2px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(207, 32, 48, 0.16);
+  box-shadow: 0 0 22px rgba(207, 32, 48, 0.22);
+}
+.submit-trace-wrap::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150%;
+  aspect-ratio: 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 245deg,
+    rgba(207, 32, 48, 0.28) 285deg,
+    #d62232 325deg,
+    #ff5a69 349deg,
+    #ffe0e3 357deg,
+    transparent 360deg
+  );
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: submitTraceOrbit 3.2s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+.submit-trace-btn {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-block: 0.95rem;
+  border-color: rgba(255, 110, 122, 0.18);
+  background: linear-gradient(135deg, #272f3a 0%, #1c222b 52%, #242b36 100%);
+}
+.submit-trace-btn:hover {
+  border-color: rgba(255, 130, 140, 0.42);
+  background: linear-gradient(135deg, #323b48 0%, #242b36 52%, #2d3644 100%);
+}
+@keyframes submitTraceOrbit {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .studio-loader__ring {
+  .studio-loader__ring,
+  .submit-trace-wrap::before {
     animation: none;
   }
   .cursor-glint {
