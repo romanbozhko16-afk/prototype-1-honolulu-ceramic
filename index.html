@@ -58,7 +58,7 @@
     </script>
 
     <link rel="stylesheet" href="js/vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="css/styles.css?v=39" />
+    <link rel="stylesheet" href="css/styles.css?v=40" />
   </head>
   <body>
     <!-- Desktop pointer glint -->
@@ -79,7 +79,7 @@
 
         <nav class="topbar__nav" aria-label="Main navigation">
           <a href="#truth">Before &amp; After</a>
-          <a href="#services">Services</a>
+          <a href="#services">About &amp; Services</a>
           <a href="#oahu">Map</a>
         </nav>
 
@@ -95,7 +95,7 @@
 
       <div class="mobile-menu" id="mobileMenu">
         <a href="#truth">Before &amp; After</a>
-        <a href="#services">Services</a>
+        <a href="#services">About &amp; Services</a>
         <a href="#oahu">Service Map</a>
         <a href="#contact">Contact Us</a>
       </div>
@@ -144,13 +144,13 @@
                 <div class="seg-group" role="tablist" aria-label="Before and after comparison state">
                   <button type="button" class="seg-btn" data-polish="before">Before</button>
                   <button type="button" class="seg-btn is-active" data-polish="split">Compare</button>
-                  <button type="button" class="seg-btn" data-polish="after">After</button>
+                  <button type="button" class="seg-btn seg-btn--after" data-polish="after">After</button>
                 </div>
 
                 <div class="split-range-box" id="splitBox">
                   <span>Before</span>
                   <input type="range" id="split3dRange" class="studio-range" min="5" max="95" value="50" aria-label="Move Before and After comparison line across 3D vehicle" />
-                  <span>After</span>
+                  <span class="split-after-label">After</span>
                 </div>
               </div>
 
@@ -279,19 +279,21 @@
       </section>
 
       <!-- ==================================================================
-           03 / CALM GALLERY-MIST SERVICES (All 4 Core Services)
+           03 / ABOUT US & SERVICES (All 4 Core Services)
            ================================================================== -->
       <section id="services" class="services-mist">
         <div class="wrap">
-          <div class="section-head-row fade-up">
+          <div class="section-head-row services-head-row fade-up">
             <div>
-              <span class="kicker">Services</span>
-              <h2 class="section-title" style="margin-top: 0.65rem">
-                Four services, <strong>brought to your door.</strong>
+              <span class="kicker">About Us &amp; Services</span>
+              <h2 class="section-title" style="margin-top: 0.55rem">
+                Local Honolulu crew, <strong>built on real care.</strong>
               </h2>
             </div>
-            <div style="display: flex; align-items: center; gap: 1.5rem">
-              <p class="section-sub">Select a service below to inspect specs and turnaround.</p>
+            <div class="services-about-wrap">
+              <p class="about-blurb">
+                We&rsquo;re a small, local mobile business right here in Honolulu &mdash; not a rushed corporate chain. We bring our own gear straight to your driveway or marina and give every car, bike, and boat our full attention.
+              </p>
               <div class="capsule-head-actions">
                 <button type="button" class="carousel-arrow" id="capPrev" aria-label="Scroll services left">←</button>
                 <button type="button" class="carousel-arrow" id="capNext" aria-label="Scroll services right">→</button>
@@ -307,10 +309,10 @@
             <div>
               <span class="mono" id="svcStageIndex" style="font-size: 10px; letter-spacing: 0.18em; color: #5c6472">01 / GLOSS ENHANCEMENT</span>
               <h3 id="svcStageTitle" style="font-size: clamp(1.45rem, 2.4vw, 1.95rem); font-weight: 400; margin-top: 0.4rem; letter-spacing: -0.025em; color: var(--ink-dark)">
-                First Stage Polishing
+                Stage 1 Polishing
               </h3>
               <p id="svcStageDesc" style="margin-top: 0.7rem; font-size: 14.5px; font-weight: 300; color: var(--ink-dark-soft); line-height: 1.7; max-width: 34rem"></p>
-              <div style="margin-top: 1.35rem">
+              <div style="margin-top: 1.1rem">
                 <div class="mag-box" data-mag>
                   <button type="button" class="pill-cta pill-cta--dark" id="svcStageBookBtn">Book This Service →</button>
                 </div>
@@ -329,7 +331,7 @@
           <div class="section-head-row fade-up">
             <div>
               <span class="kicker">Oʻahu Service Area</span>
-              <h2 class="section-title" style="margin-top: 0.65rem">
+              <h2 class="section-title" style="margin-top: 0.55rem">
                 Island-wide <strong>mobile coverage.</strong>
               </h2>
             </div>
@@ -359,12 +361,11 @@
       </section>
 
       <!-- ==================================================================
-           07 / CONCIERGE BOOKING
+           05 / BOOKING FORM
            ================================================================== -->
       <section id="contact" class="contact-sec">
         <div class="wrap contact-layout">
           <div class="contact-head fade-up">
-            <span class="kicker">Direct Concierge</span>
             <h2 class="section-title">
               Book your <strong>mobile visit.</strong>
             </h2>
