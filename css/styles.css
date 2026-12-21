@@ -497,6 +497,25 @@ img {
   height: 100%;
   display: block;
 }
+.studio-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+  transition: opacity 0.36s ease, visibility 0.36s ease;
+}
+.studio-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+.studio-poster.is-ready {
+  opacity: 0;
+  visibility: hidden;
+}
 
 .studio-loader {
   position: absolute;

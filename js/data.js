@@ -24,7 +24,7 @@ export const SERVICES = [
     hrsLow: 3,
     hrsHigh: 4,
     scalesBySize: true,
-    image: "images/svc-stage1-shine.jpg?v=4",
+    image: "images/svc-stage1-shine.webp?v=4",
     description:
       "A single machine polish pass that clears light wash swirls, water haze, and dullness. It brings back a deep, fresh shine fast, and works great if your paint is already in decent shape.",
     specs: [
@@ -47,7 +47,7 @@ export const SERVICES = [
     hrsLow: 5,
     hrsHigh: 7,
     scalesBySize: true,
-    image: "images/work-car-polishing.jpg?v=2",
+    image: "images/work-car-polishing.webp?v=2",
     description:
       "A big step up from Stage 1. I do two full machine passes: first a deeper cut to take out heavier scratches, sun fade, and stubborn swirls, then a fine finishing pass for a clean mirror gloss.",
     specs: [
@@ -70,7 +70,7 @@ export const SERVICES = [
     hrsLow: 1,
     hrsHigh: 1,
     scalesBySize: false,
-    image: "images/svc-headlight-split.jpg",
+    image: "images/svc-headlight-split.webp",
     description:
       "I restore cloudy, yellowed, or sun-faded headlights back to crystal clear, then seal them with a UV ceramic coat so they stay clear and light up the road better at night.",
     specs: [
@@ -93,7 +93,7 @@ export const SERVICES = [
     hrsLow: 2,
     hrsHigh: 3,
     scalesBySize: true,
-    image: "images/svc-boat-ceramic.jpg",
+    image: "images/svc-boat-ceramic.webp",
     description:
       "A clear, durable layer that locks in your shine for years. Rain, road grime, salty ocean air, and strong Honolulu sun wash right off, making regular washes way easier.",
     specs: [

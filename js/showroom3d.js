@@ -144,193 +144,17 @@ function createSwirlDefectTexture(maxAniso = 8) {
   return tex;
 }
 
-/**
- * Deterministic Fast 2D Value Noise + Double Domain-Warped FBM
- * Generates museum-grade poured black/silver/white metallic liquid-marble epoxy resin
- * spanning the entire garage 1:1 with no tile seams and <45ms boot time
- */
-function createLiquidMarbleEpoxyTextures(maxAniso = 8, isMobile = false) {
-  const fieldRes = isMobile ? 512 : 768;
-  const outRes = isMobile ? 1024 : 1536;
+function createLiquidMarbleEpoxyTextures(maxAniso = 8) {
+  const loader = new THREE.TextureLoader();
 
-  // Deterministic permutation hash table (reproducible luxury marble flow every load)
-  const perm = new Uint8Array(512);
-  let seed = 73819;
-  const rand = () => {
-    seed = (seed * 1664525 + 1013904223) >>> 0;
-    return seed / 4294967296;
-  };
-  const p = new Uint8Array(256);
-  for (let i = 0; i < 256; i++) p[i] = i;
-  for (let i = 255; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1));
-    const tmp = p[i];
-    p[i] = p[j];
-    p[j] = tmp;
-  }
-  for (let i = 0; i < 512; i++) perm[i] = p[i & 255];
-
-  const vnoise = (x, y) => {
-    const xi = Math.floor(x);
-    const yi = Math.floor(y);
-    const xf = x - xi;
-    const yf = y - yi;
-    const u = xf * xf * (3 - 2 * xf);
-    const v = yf * yf * (3 - 2 * yf);
-    const X = xi & 255;
-    const Y = yi & 255;
-    const aa = perm[perm[X] + Y] / 255;
-    const ba = perm[perm[X + 1] + Y] / 255;
-    const ab = perm[perm[X] + Y + 1] / 255;
-    const bb = perm[perm[X + 1] + Y + 1] / 255;
-    const x1 = aa + u * (ba - aa);
-    const x2 = ab + u * (bb - ab);
-    return x1 + v * (x2 - x1);
-  };
-
-  // 5-octave rotated FBM for crisp organic billowing marble turbulence
-  const fbm = (x, y, octaves = 5) => {
-    let sum = 0;
-    let amp = 0.5;
-    let freq = 1.0;
-    for (let o = 0; o < octaves; o++) {
-      sum += amp * vnoise(x * freq, y * freq);
-      const nx = x * 0.8 - y * 0.6;
-      const ny = x * 0.6 + y * 0.8;
-      x = nx;
-      y = ny;
-      freq *= 2.07;
-      amp *= 0.51;
-    }
-    return sum;
-  };
-
-  // True neutral luxury metallic epoxy palette (NO blue cast - jet charcoal, ash pewter, silver silk & crisp alabaster white!)
-  const stops = [
-    [0.0, 14, 15, 17, 134],    // Deep obsidian resin (lower alpha = deep mirror catching hex lights!)
-    [0.20, 26, 28, 31, 144],   // Rich charcoal resin current
-    [0.36, 62, 65, 70, 158],   // Smoky slate band
-    [0.52, 118, 121, 126, 172], // Neutral metallic pewter-silver
-    [0.68, 176, 179, 183, 184], // Pearl silver plume
-    [0.82, 222, 224, 227, 196], // Luminous poured white marble
-    [1.0, 244, 245, 247, 206]   // Pure bright alabaster marble highlight
-  ];
-
-  const samplePalette = (t) => {
-    const tc = t < 0 ? 0 : t > 1 ? 1 : t;
-    for (let i = 0; i < stops.length - 1; i++) {
-      const a = stops[i];
-      const b = stops[i + 1];
-      if (tc <= b[0]) {
-        const f = (tc - a[0]) / (b[0] - a[0]);
-        return [
-          a[1] + (b[1] - a[1]) * f,
-          a[2] + (b[2] - a[2]) * f,
-          a[3] + (b[3] - a[3]) * f,
-          a[4] + (b[4] - a[4]) * f
-        ];
-      }
-    }
-    const last = stops[stops.length - 1];
-    return [last[1], last[2], last[3], last[4]];
-  };
-
-  const fCol = document.createElement("canvas");
-  fCol.width = fieldRes;
-  fCol.height = fieldRes;
-  const fCtx = fCol.getContext("2d");
-  const colImg = fCtx.createImageData(fieldRes, fieldRes);
-  const colData = colImg.data;
-
-  const fRough = document.createElement("canvas");
-  fRough.width = fieldRes;
-  fRough.height = fieldRes;
-  const rCtx = fRough.getContext("2d");
-  const roughImg = rCtx.createImageData(fieldRes, fieldRes);
-  const roughData = roughImg.data;
-
-  const fBump = document.createElement("canvas");
-  fBump.width = fieldRes;
-  fBump.height = fieldRes;
-  const bCtx = fBump.getContext("2d");
-  const bumpImg = bCtx.createImageData(fieldRes, fieldRes);
-  const bumpData = bumpImg.data;
-
-  // Higher frequency scale (4.8) gives realistic room-scale liquid marble rivers
-  const scale = 4.65;
-  for (let y = 0; y < fieldRes; y++) {
-    const ny = (y / fieldRes) * scale;
-    for (let x = 0; x < fieldRes; x++) {
-      const nx = (x / fieldRes) * scale;
-
-      // Double domain-warped fluid turbulence (authentic poured metallic resin eddies + fine marble strata)
-      const qx = fbm(nx + 0.7, ny + 2.1, 4);
-      const qy = fbm(nx + 5.2, ny + 1.3, 4);
-      const rx = fbm(nx + 3.8 * qx + 1.7, ny + 3.8 * qy + 9.2, 5);
-      const ry = fbm(nx + 3.8 * qx + 8.3, ny + 3.8 * qy + 2.8, 5);
-      const fine = fbm(nx * 2.1 + 2.8 * rx, ny * 2.1 + 2.8 * ry, 4);
-
-      // Dramatic flowing marble bands + crispy ridged dark veins (matches poured white/grey/black epoxy photos!)
-      const strata = Math.sin((nx * 1.15 + ny * 0.72) * 2.35 + rx * 7.8 + qy * 3.4);
-      const band = 0.5 + 0.5 * strata;
-
-      // Sharp organic marble fracture veins & wispy metallic smoke filaments
-      const ridge1 = Math.abs(Math.sin((nx * 1.45 - ny * 1.1) * 2.6 + ry * 8.4 + fine * 4.2));
-      const darkCrack = Math.pow(1.0 - ridge1, 16.0);
-      const ridge2 = Math.abs(Math.sin((nx * 0.9 + ny * 1.5) * 3.2 + rx * 6.5 - ry * 5.0));
-      const whiteWisp = Math.pow(1.0 - ridge2, 10.0);
-
-      // Metallic mica micro-sparkle variation embedded in resin swirls
-      const mica = (vnoise(nx * 16.0 + rx * 6.0, ny * 16.0 + ry * 6.0) - 0.5) * 0.06;
-
-      let tone = fine * 0.48 + band * 0.42 + whiteWisp * 0.32 - darkCrack * 0.56 + mica;
-      // S-curve contrast boost: crisp bold black currents AND bright luminous white marble pools
-      tone = (tone - 0.45) * 1.48 + 0.52;
-      if (tone < 0) tone = 0;
-      if (tone > 1) tone = 1;
-
-      const [R, G, B, A] = samplePalette(tone);
-      const idx = (y * fieldRes + x) * 4;
-      colData[idx] = R;
-      colData[idx + 1] = G;
-      colData[idx + 2] = B;
-      colData[idx + 3] = A;
-
-      // Glass-smooth urethane topcoat with subtle micro-variation across dark vs white pigment swirls
-      const roughVal = Math.floor(8 + (1.0 - tone) * 8 + darkCrack * 10 + ry * 6);
-      roughData[idx] = roughVal;
-      roughData[idx + 1] = roughVal;
-      roughData[idx + 2] = roughVal;
-      roughData[idx + 3] = 255;
-
-      // Ultra-subtle poured resin micro-undulation so reflected hex lines shimmer organically
-      const bumpVal = Math.floor(122 + (rx - 0.5) * 22 + (ry - 0.5) * 14);
-      bumpData[idx] = bumpVal;
-      bumpData[idx + 1] = bumpVal;
-      bumpData[idx + 2] = bumpVal;
-      bumpData[idx + 3] = 255;
-    }
-  }
-  fCtx.putImageData(colImg, 0, 0);
-  rCtx.putImageData(roughImg, 0, 0);
-  bCtx.putImageData(bumpImg, 0, 0);
-
-  const colC = document.createElement("canvas");
-  colC.width = outRes;
-  colC.height = outRes;
-  const ctx = colC.getContext("2d");
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = "high";
-  ctx.drawImage(fCol, 0, 0, outRes, outRes);
-
-  const colorMap = new THREE.CanvasTexture(colC);
+  const colorMap = loader.load("images/tex-epoxy-color.webp");
   colorMap.colorSpace = THREE.SRGBColorSpace;
   colorMap.anisotropy = maxAniso;
 
-  const roughMap = new THREE.CanvasTexture(fRough);
+  const roughMap = loader.load("images/tex-epoxy-rough.webp");
   roughMap.anisotropy = maxAniso;
 
-  const bumpMap = new THREE.CanvasTexture(fBump);
+  const bumpMap = loader.load("images/tex-epoxy-bump.webp");
   bumpMap.anisotropy = maxAniso;
 
   return { colorMap, roughMap, bumpMap };
@@ -2229,6 +2053,10 @@ export function initShowroom3D({ canvas, loaderEl, onModelReady, onPartClick, on
     }, 5000);
   });
 
+  const dracoLoader = new DRACOLoader();
+  dracoLoader.setDecoderPath("js/vendor/draco/");
+  dracoLoader.preload();
+
   // Compute Hexagrid Layout ONCE and share between physical ceiling + PMREM reflection map
   const hexLayout = computeHexGridLayout();
 
@@ -2292,13 +2120,11 @@ export function initShowroom3D({ canvas, loaderEl, onModelReady, onPartClick, on
     uPaintColor: { value: new THREE.Color(FINISHES.obsidian.color) },
     uBeforeTint: { value: new THREE.Color(FINISHES.obsidian.beforeTint) },
     uSwirlMap: { value: swirlTex },
-    uFinishLevel: { value: 2.0 }, // 0 = Stage 1, 1 = Stage 2, 2 = 9H Ceramic
+    uFinishLevel: { value: 2.0 },
     uHoverPaint: { value: 0.0 },
     uHoverLights: { value: 0.0 }
   };
 
-  const dracoLoader = new DRACOLoader();
-  dracoLoader.setDecoderPath("js/vendor/draco/");
   const gltfLoader = new GLTFLoader();
   gltfLoader.setDRACOLoader(dracoLoader);
 

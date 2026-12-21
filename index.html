@@ -21,14 +21,34 @@
     <meta name="twitter:description" content="Tap the 3D Lexus for live Before/After polishing, headlight restoration &amp; instant Oʻahu mobile pricing." />
     <meta name="twitter:image" content="https://romanbozhko16-afk.github.io/prototype-1-honolulu-ceramic/images/work-ceramic-hero.jpg" />
 
+    <link rel="preload" href="images/hero-poster-mobile.webp" as="image" type="image/webp" media="(max-width: 767px)" fetchpriority="high" />
+    <link rel="preload" href="images/hero-poster.webp" as="image" type="image/webp" media="(min-width: 768px)" fetchpriority="high" />
     <link rel="preload" href="models/lexus-rx.glb" as="fetch" crossorigin />
+    <link rel="preload" href="js/vendor/draco/draco_decoder.wasm" as="fetch" crossorigin />
+    <link rel="preload" href="images/tex-epoxy-color.webp" as="image" type="image/webp" />
+    <link rel="modulepreload" href="js/app.js?v=45" />
+    <link rel="modulepreload" href="js/data.js?v=39" />
+    <link rel="modulepreload" href="js/showroom3d.js?v=36" />
+    <link rel="modulepreload" href="js/vendor/three.module.min.js" />
+    <link rel="modulepreload" href="js/vendor/GLTFLoader.js" />
+    <link rel="modulepreload" href="js/vendor/DRACOLoader.js" />
+    <link rel="modulepreload" href="js/vendor/OrbitControls.js" />
+    <link rel="modulepreload" href="js/vendor/Reflector.js" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&family=Syne:wght@600;700&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&family=Syne:wght@600;700&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&family=Syne:wght@600;700&display=swap"
+      />
+    </noscript>
 
     <script type="importmap">
       {
@@ -57,8 +77,7 @@
       }
     </script>
 
-    <link rel="stylesheet" href="js/vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="css/styles.css?v=41" />
+    <link rel="stylesheet" href="css/styles.css?v=42" />
   </head>
   <body>
     <!-- Desktop pointer glint -->
@@ -108,6 +127,17 @@
       <section id="studio" class="hero-studio">
         <div class="studio-canvas-wrap" id="studioCanvasWrap">
           <canvas id="showroomCanvas"></canvas>
+          <picture class="studio-poster" id="studioPoster">
+            <source media="(max-width: 767px)" srcset="images/hero-poster-mobile.webp" type="image/webp" />
+            <img
+              src="images/hero-poster.webp"
+              alt=""
+              width="1280"
+              height="800"
+              fetchpriority="high"
+              decoding="sync"
+            />
+          </picture>
           <div class="studio-loader" id="studioLoader" aria-hidden="true">
             <div class="studio-loader__ring"></div>
             <span class="mono" style="font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--platinum)">Loading 3D Lexus</span>
@@ -261,11 +291,11 @@
           <div class="hood-compare fade-up" id="hoodCompare" role="slider" aria-label="Before and after paint correction slider" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50" tabindex="0">
             <!-- After: Mirror Corrected Ceramic -->
             <div class="hood-compare__layer">
-              <img src="images/hero-paint-detail.jpg" alt="Polished black paint sealed with ceramic coating" draggable="false" />
+              <img src="images/hero-paint-detail.webp" alt="Polished black paint sealed with ceramic coating" draggable="false" loading="lazy" decoding="async" />
             </div>
             <!-- Before: Swirled & Salt-Spotted Clearcoat -->
             <div class="hood-compare__layer hood-compare__before" id="hoodBeforeLayer">
-              <img src="images/hero-paint-before.jpg" alt="Unpolished paint with wash swirls and saltwater spots" draggable="false" />
+              <img src="images/hero-paint-before.webp" alt="Unpolished paint with wash swirls and saltwater spots" draggable="false" loading="lazy" decoding="async" />
             </div>
 
             <div class="hood-compare__tape" id="hoodTape">
@@ -520,7 +550,6 @@
       <button type="button" id="mobileQuoteBtn">Free Mobile Quote</button>
     </div>
 
-    <script src="js/vendor/leaflet/leaflet.js"></script>
-    <script type="module" src="js/app.js?v=44"></script>
+    <script type="module" src="js/app.js?v=45"></script>
   </body>
 </html>

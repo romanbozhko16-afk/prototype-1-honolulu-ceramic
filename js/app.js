@@ -2,8 +2,8 @@
 // Honolulu Ceramic Pro - application controller
 // ==========================================================================
 
-import { BRAND, SERVICES, OAHU_ZONES } from "./data.js?v=38";
-import { initShowroom3D } from "./showroom3d.js?v=35";
+import { BRAND, SERVICES, OAHU_ZONES } from "./data.js?v=39";
+import { initShowroom3D } from "./showroom3d.js?v=36";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -26,6 +26,7 @@ function setActivePolishUI(mode) {
 function setupHeroShowroom() {
   const canvas = $("#showroomCanvas");
   const loader = $("#studioLoader");
+  const poster = $("#studioPoster");
 
   try {
     showroom = initShowroom3D({
@@ -34,6 +35,9 @@ function setupHeroShowroom() {
       onModelReady() {
         // Keep highlights off until a service or camera angle is selected
         sync3DFinishVisual(null);
+        if (poster) {
+          requestAnimationFrame(() => requestAnimationFrame(() => poster.classList.add("is-ready")));
+        }
       },
       onPartClick(zone) {
         handle3DPartAction(zone);
@@ -43,7 +47,7 @@ function setupHeroShowroom() {
     console.warn("3D Showroom fallback:", err);
     if (loader) loader.classList.add("is-hidden");
     const wrap = $("#studioCanvasWrap");
-    if (wrap) wrap.style.background = "url('images/work-ceramic-hero.jpg') center/cover no-repeat";
+    if (wrap && !poster) wrap.style.background = "url('images/hero-poster.webp') center/cover no-repeat";
   }
 
   const splitRange = $("#split3dRange");
@@ -229,7 +233,7 @@ function setupServices() {
       (s, i) => `
       <article class="capsule-card ${i === 0 ? "is-selected" : ""} fade-up" data-svc-id="${s.id}" role="button" tabindex="0">
         <div class="capsule-card__frame">
-          <img src="${s.image}" alt="${s.title}" />
+          <img src="${s.image}" alt="${s.title}" loading="lazy" decoding="async" />
           <div class="capsule-card__overlay">
             <span class="capsule-card__num">${s.index}</span>
             <div>
@@ -527,6 +531,64 @@ function setupConfigurator() {
 // --------------------------------------------------------------------------
 // 5. INTERACTIVE REAL SATELLITE OʻAHU DISPATCH MAP (LEAFLET + ESRI IMAGERY)
 // --------------------------------------------------------------------------
+let leafletPromise = null;
+function loadLeafletAssets() {
+  if (typeof window.L !== "undefined") return Promise.resolve(window.L);
+  if (leafletPromise) return leafletPromise;
+
+  leafletPromise = new Promise((resolve, reject) => {
+    if (!document.querySelector('link[data-leaflet-css]')) {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = "js/vendor/leaflet/leaflet.css";
+      link.dataset.leafletCss = "1";
+      document.head.appendChild(link);
+    }
+    const script = document.createElement("script");
+    script.src = "js/vendor/leaflet/leaflet.js";
+    script.async = true;
+    script.onload = () => resolve(window.L);
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
+  return leafletPromise;
+}
+
+function scheduleOahuMap() {
+  const oahuSec = $("#oahu");
+  if (!oahuSec) return;
+  let started = false;
+  const start = () => {
+    if (started) return;
+    started = true;
+    loadLeafletAssets()
+      .then(() => setupOahuMap())
+      .catch((err) => console.warn("Map load failed:", err));
+  };
+
+  if (location.hash === "#oahu") {
+    start();
+    return;
+  }
+
+  $$('a[href="#oahu"]').forEach((a) => a.addEventListener("click", start, { once: true }));
+
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          start();
+        }
+      },
+      { rootMargin: "750px 0px" }
+    );
+    io.observe(oahuSec);
+  } else {
+    start();
+  }
+}
+
 function setupOahuMap() {
   const mapEl = $("#oahuSatMap");
   const pillsEl = $("#oahuZonePills");
@@ -1164,6 +1226,6 @@ document.addEventListener("DOMContentLoaded", () => {
   setupHoodCompare();
   setupServices();
   setupConfigurator();
-  setupOahuMap();
+  scheduleOahuMap();
   setupSilkyMotionAndConcierge();
 });
